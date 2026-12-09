@@ -206,9 +206,8 @@ class SyncNextCursorPage(BaseSyncPage[_T], BasePage[_T], Generic[_T]):
 
     @override
     def has_next_page(self) -> bool:
-        has_more = self.has_more
-        if has_more is not None and has_more is False:
-            return False
+        if self.has_more is not None:
+            return self.has_more and self.next_page_info() is not None
 
         return super().has_next_page()
 
@@ -235,9 +234,8 @@ class AsyncNextCursorPage(BaseAsyncPage[_T], BasePage[_T], Generic[_T]):
 
     @override
     def has_next_page(self) -> bool:
-        has_more = self.has_more
-        if has_more is not None and has_more is False:
-            return False
+        if self.has_more is not None:
+            return self.has_more and self.next_page_info() is not None
 
         return super().has_next_page()
 
