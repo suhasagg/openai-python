@@ -355,6 +355,7 @@ class SSEDecoder:
         self._reset()
 
     def _reset(self) -> None:
+        self._at_stream_start = True
         self._event = None
         self._data = []
         self._last_event_id = None
@@ -362,6 +363,9 @@ class SSEDecoder:
 
     def _decode_lines(self, lines: Iterator[bytes]) -> Iterator[ServerSentEvent]:
         for raw_line in lines:
+            if self._at_stream_start:
+                raw_line = raw_line.removeprefix(b"\xef\xbb\xbf")
+                self._at_stream_start = False
             sse = self.decode(raw_line.decode("utf-8"))
             if sse:
                 yield sse
